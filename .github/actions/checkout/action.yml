@@ -20,6 +20,11 @@ inputs:
     required: false
     type: number
     default: 1
+  allow-unsafe-pr-checkout:
+    description: Allows checking out the PR head sha on pull_request_target, which can be unsafe.
+    required: false
+    type: boolean
+    default: false
 outputs:
   ref:
     description: The branch, tag or SHA that was checked out
@@ -38,3 +43,4 @@ runs:
         ref: ${{ inputs.ref != '' && inputs.ref || '' }}
         persist-credentials: ${{ inputs.persist-credentials }}
         fetch-depth: ${{ inputs.fetch-depth }}
+        allow-unsafe-pr-checkout: ${{ inputs.allow-unsafe-pr-checkout }}
