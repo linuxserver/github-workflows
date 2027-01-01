@@ -39,17 +39,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check Out Repo (Commit)
-        uses: actions/checkout@v7.0.1
+        uses: linuxserver/github-workflows/.github/actions/checkout@v1
         if: ${{ github.event_name != 'pull_request_target' }}
         with:
           persist-credentials: false
 
       - name: Check Out Repo (PR)
-        uses: actions/checkout@v7.0.1
+        uses: linuxserver/github-workflows/.github/actions/checkout@v1
         if: ${{ github.event_name == 'pull_request_target' }}
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+          allow-unsafe-pr-checkout: true
 
       - name: Set Vars
         run: |
